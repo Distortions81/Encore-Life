@@ -1,8 +1,8 @@
 # Encore Life
 
-Conway’s Game of Life for the TI-99/4A. Watch eight starting patterns evolve on a 64 × 48 grid. Cells that leave one edge reappear on the opposite edge.
+Conway’s Game of Life for the TI-99/4A. Let eight starting patterns cycle automatically on a 64 × 48 grid, or press **Space** to skip ahead. Cells that leave one edge reappear on the opposite edge.
 
-[Download the RPK](https://github.com/Distortions81/Encore-Life/releases/download/v1.1.0/EncoreLife-6K.rpk) · [Download the raw GROM](https://github.com/Distortions81/Encore-Life/releases/download/v1.1.0/EncoreLifeG.bin)
+[Download the RPK](https://raw.githubusercontent.com/Distortions81/Encore-Life/refs/heads/main/EncoreLife-6K.rpk) · [Download the raw GROM](https://raw.githubusercontent.com/Distortions81/Encore-Life/refs/heads/main/EncoreLifeG.bin)
 
 ![Encore Life cycles through eight patterns, from the Gosper glider gun to Diehard, in green on black](EncoreLife.gif)
 
@@ -10,9 +10,9 @@ Conway’s Game of Life for the TI-99/4A. Watch eight starting patterns evolve o
 
 ## Performance
 
-Encore Life averaged **18.35 generations per second** across all eight built-in patterns on an emulated 3 MHz TI-99/4A.
+The screensaver averaged **17.90 generations per second** over a complete eight-pattern cycle on an emulated 3 MHz TI-99/4A (8,810 generations in 492 seconds).
 
-### Randomized board comparison
+### Randomized board comparison (v1.1.0, before automatic reseeding)
 
 | Metric | [Mark Wills’s Game of Life](https://tigameshelf.net/edu.htm) | Encore Life |
 | --- | ---: | ---: |
@@ -30,7 +30,9 @@ That's approximately **9.2× the effective cell throughput** on busy, evolving b
 2. Choose **ENCORE LIFE** on the TI selection screen. The Gosper glider gun starts immediately.
 3. Press **Space** to advance to the next pattern. Holding Space keeps the new pattern running. Release it before pressing again.
 
-The sequence is Gosper glider gun, R-pentomino, line, pulsar, random soup, acorn, glider fleet and Diehard. Diehard goes blank after 130 generations. Press Space to start again with the gun.
+The sequence is Gosper glider gun, R-pentomino, line, pulsar, random soup, acorn, glider fleet and Diehard. After Diehard, the sequence loops back to the gun.
+
+Each pattern runs for about a minute. The screensaver adds an occasional glider to active boards and small formations to quiet ones. If the board stops changing, it adds a fresh formation within about 1.4 seconds. If it stops again, the next pattern starts early.
 
 ## Requirements
 
@@ -40,8 +42,8 @@ The cartridge uses the stock console’s 256-byte scratchpad and 16 KiB of video
 
 | File | Digest |
 | --- | --- |
-| EncoreLife-6K.rpk | `d0e312a29588e58791f551988509ec5fb88b274d8b231bffe0e970d6ce993857` |
-| EncoreLifeG.bin | `ebce6971800313a4ffcebf8c47c310c7ed1a59b9fa19894eb85dfb41b70ce285` |
+| EncoreLife-6K.rpk | `7d57b1a63ff3fe6b0fa19bfac3e758bb7275adba142282001144466694b3768f` |
+| EncoreLifeG.bin | `7322368b4c9e57a065feca9d33d4dda5b95dbf8dd4c2830d62aa128fb7a892ab` |
 
 ## License
 
